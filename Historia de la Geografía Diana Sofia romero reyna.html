@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/21120/OneDrive/Escritorio/Archivo.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de la Geografía</title>
+<link href="./Historia de la Geografía Diana Sofia romero reyna_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c12;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f0e8d5;
+    --ink: #1e2535;
+    --blue: #3a6b9c;
+    --blue-light: #5a9fd4;
+    --line: rgba(201,168,76,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Crimson Pro', Georgia, serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Starfield background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(58,107,156,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 100%, rgba(30,37,53,0.8) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .stars span {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle var(--d, 3s) ease-in-out infinite var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: var(--op, 0.6); }
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+  }
+
+  .header-ornament {
+    font-size: 1rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1.1;
+    text-shadow: 0 0 60px rgba(201,168,76,0.4), 0 2px 8px rgba(0,0,0,0.8);
+    letter-spacing: 0.05em;
+  }
+
+  h1 span {
+    display: block;
+    font-size: 0.45em;
+    font-weight: 400;
+    color: var(--cream);
+    opacity: 0.7;
+    letter-spacing: 0.3em;
+    margin-top: 0.5rem;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin: 2rem auto;
+    max-width: 400px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .divider::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .intro {
+    max-width: 700px;
+    margin: 0 auto 1rem;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--cream);
+    opacity: 0.75;
+    font-style: italic;
+    text-align: center;
+    padding: 0 2rem;
+  }
+
+  /* Timeline */
+  .timeline-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 2rem 6rem;
+  }
+
+  /* Central vertical line */
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold) 5%, var(--gold) 95%, transparent);
+    transform: translateX(-50%);
+    opacity: 0.5;
+  }
+
+  .era-header {
+    position: relative;
+    text-align: center;
+    margin: 3.5rem 0 1.5rem;
+  }
+  .era-header h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    background: var(--bg);
+    display: inline-block;
+    padding: 0.4rem 1.5rem;
+    border: 1px solid var(--line);
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Timeline items */
+  .item {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: start;
+    margin: 2rem 0;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .item.visible { opacity: 1; transform: translateY(0); }
+  .item.left .content { grid-column: 1; text-align: right; padding-right: 2rem; }
+  .item.left .center { grid-column: 2; }
+  .item.left .spacer { grid-column: 3; }
+  .item.right .spacer { grid-column: 1; }
+  .item.right .center { grid-column: 2; }
+  .item.right .content { grid-column: 3; text-align: left; padding-left: 2rem; }
+
+  .center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 12px rgba(201,168,76,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .item:hover .dot {
+    transform: scale(1.4);
+    box-shadow: 0 0 20px rgba(201,168,76,0.8);
+  }
+
+  .year-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 0.2rem 0.5rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .content {
+    padding-top: 0;
+  }
+
+  .content-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 1.2rem 1.5rem;
+    border-radius: 2px;
+    transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .item:hover .content-card {
+    background: rgba(201,168,76,0.07);
+    border-color: rgba(201,168,76,0.4);
+    transform: scale(1.02);
+  }
+
+  .item.left .content-card {
+    border-right: 3px solid var(--gold);
+  }
+  .item.right .content-card {
+    border-left: 3px solid var(--gold);
+  }
+
+  .content-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+  }
+  .content-card p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--cream);
+    opacity: 0.8;
+  }
+  .content-card .figure {
+    font-style: italic;
+    color: var(--blue-light);
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  .highlight-item .content-card {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.5);
+  }
+  .highlight-item .dot {
+    width: 22px; height: 22px;
+    background: var(--gold);
+    box-shadow: 0 0 20px rgba(201,168,76,0.7);
+  }
+
+  /* Mobile */
+  @media (max-width: 700px) {
+    .timeline-line { left: 28px; }
+    .item { grid-template-columns: 56px 1fr; grid-template-rows: auto; }
+    .item.left .content,
+    .item.right .content { grid-column: 2; text-align: left; padding-left: 1.2rem; padding-right: 0; }
+    .item.left .center,
+    .item.right .center { grid-column: 1; }
+    .item.left .spacer,
+    .item.right .spacer { display: none; }
+    .item.left .content-card { border-right: none; border-left: 3px solid var(--gold); }
+    .era-header h2 { font-size: 0.7rem; }
+  }
+
+  footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+    color: var(--gold);
+    opacity: 0.4;
+    letter-spacing: 0.2em;
+    font-family: 'Cinzel', serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"><span style="left: 86.1641%; top: 65.1294%; --d: 2.302520624085179s; --delay: 1.3839859649547859s; --op: 0.56;"></span><span style="left: 23.5265%; top: 97.9145%; --d: 5.822045187855574s; --delay: 1.707045796405518s; --op: 0.79;"></span><span style="left: 5.71607%; top: 35.8425%; --d: 4.857942355298498s; --delay: 1.3881015871752078s; --op: 0.28;"></span><span style="left: 40.1951%; top: 60.2193%; --d: 3.8824497577669077s; --delay: 2.160788364003001s; --op: 0.36;"></span><span style="left: 8.81793%; top: 13.4867%; --d: 5.865366778230988s; --delay: 1.784504892972702s; --op: 0.31;"></span><span style="left: 4.24868%; top: 27.7097%; --d: 3.8613837791027006s; --delay: 3.1739536263968438s; --op: 0.89;"></span><span style="left: 83.0126%; top: 73.8936%; --d: 3.3528135156767407s; --delay: 3.844605182987502s; --op: 0.50;"></span><span style="left: 40.5344%; top: 28.4664%; --d: 4.1137846295265375s; --delay: 0.501296754903352s; --op: 0.77;"></span><span style="left: 8.03732%; top: 77.5163%; --d: 4.123642291785138s; --delay: 1.587047838608437s; --op: 0.22;"></span><span style="left: 72.7326%; top: 43.2507%; --d: 5.862808105867522s; --delay: 1.8443161480676178s; --op: 0.61;"></span><span style="left: 63.6659%; top: 99.782%; --d: 5.189747123395257s; --delay: 0.4359413627880687s; --op: 0.58;"></span><span style="left: 20.9972%; top: 40.6574%; --d: 5.763756395410475s; --delay: 2.2999096220649076s; --op: 0.87;"></span><span style="left: 24.6563%; top: 2.11737%; --d: 5.258533974603824s; --delay: 3.9992583505473656s; --op: 0.35;"></span><span style="left: 82.2367%; top: 33.5272%; --d: 4.479052952238145s; --delay: 2.004063654231883s; --op: 0.37;"></span><span style="left: 88.5551%; top: 44.9179%; --d: 2.303578613003221s; --delay: 4.8246135248978765s; --op: 0.24;"></span><span style="left: 88.32%; top: 69.3334%; --d: 2.8907244977263216s; --delay: 4.421173099345856s; --op: 0.66;"></span><span style="left: 69.8512%; top: 48.2843%; --d: 2.9519445689683868s; --delay: 0.8208527548608463s; --op: 0.71;"></span><span style="left: 79.1447%; top: 51.6477%; --d: 4.557776998445631s; --delay: 1.0714989531098063s; --op: 0.77;"></span><span style="left: 89.3721%; top: 51.702%; --d: 3.3464394986896244s; --delay: 1.8419900618177594s; --op: 0.72;"></span><span style="left: 20.1343%; top: 26.298%; --d: 5.753729402186886s; --delay: 2.152887730032825s; --op: 0.43;"></span><span style="left: 85.3771%; top: 9.0281%; --d: 4.15641615786304s; --delay: 3.3476235147112425s; --op: 0.28;"></span><span style="left: 72.9778%; top: 21.9755%; --d: 2.1615083573325182s; --delay: 2.0243278677220773s; --op: 0.57;"></span><span style="left: 18.7242%; top: 8.79755%; --d: 2.804031023997887s; --delay: 1.9767107623153009s; --op: 0.38;"></span><span style="left: 62.7597%; top: 9.44727%; --d: 2.7817674979663245s; --delay: 2.6243338257749143s; --op: 0.85;"></span><span style="left: 84.0777%; top: 65.6527%; --d: 2.596756448242633s; --delay: 2.43836759990982s; --op: 0.86;"></span><span style="left: 99.0111%; top: 97.7266%; --d: 4.251736426535231s; --delay: 3.0421944667383234s; --op: 0.45;"></span><span style="left: 81.9671%; top: 89.7036%; --d: 4.474410761972947s; --delay: 0.26924883690784274s; --op: 0.81;"></span><span style="left: 93.2435%; top: 22.5199%; --d: 4.895033326916753s; --delay: 1.3095088409876894s; --op: 0.52;"></span><span style="left: 0.881271%; top: 49.1733%; --d: 3.127419090402584s; --delay: 4.3985672875684125s; --op: 0.66;"></span><span style="left: 59.3371%; top: 20.0772%; --d: 5.7012313778545485s; --delay: 1.030067480622272s; --op: 0.61;"></span><span style="left: 98.1356%; top: 96.7966%; --d: 5.115349897877859s; --delay: 1.3632265252195634s; --op: 0.30;"></span><span style="left: 0.218679%; top: 59.6524%; --d: 5.285052574163865s; --delay: 3.370475479088131s; --op: 0.39;"></span><span style="left: 52.8532%; top: 80.5201%; --d: 4.9508435837374165s; --delay: 4.025511814673007s; --op: 0.51;"></span><span style="left: 88.7933%; top: 22.103%; --d: 3.9736069013096564s; --delay: 1.2165647816367153s; --op: 0.48;"></span><span style="left: 61.4623%; top: 73.5732%; --d: 3.044248021878069s; --delay: 0.24606013116379555s; --op: 0.73;"></span><span style="left: 84.677%; top: 47.3561%; --d: 4.005885660451892s; --delay: 1.7322788793610728s; --op: 0.54;"></span><span style="left: 86.256%; top: 4.40472%; --d: 3.8189793937806114s; --delay: 1.3992125599133554s; --op: 0.49;"></span><span style="left: 45.7716%; top: 61.7919%; --d: 2.462414286176522s; --delay: 4.101523110516933s; --op: 0.27;"></span><span style="left: 21.6291%; top: 55.7833%; --d: 5.054777731514336s; --delay: 3.210666660332295s; --op: 0.79;"></span><span style="left: 37.7998%; top: 83.5085%; --d: 3.092225221196292s; --delay: 3.7588558705112414s; --op: 0.31;"></span><span style="left: 98.3742%; top: 11.5152%; --d: 5.981316500864564s; --delay: 1.8287536409704201s; --op: 0.52;"></span><span style="left: 49.5741%; top: 88.2713%; --d: 5.482066385755374s; --delay: 2.8909013678927646s; --op: 0.31;"></span><span style="left: 14.7868%; top: 6.1747%; --d: 5.868145438931146s; --delay: 3.5573929585872044s; --op: 0.72;"></span><span style="left: 50.6755%; top: 45.6%; --d: 2.3387960844981937s; --delay: 3.851480566083676s; --op: 0.74;"></span><span style="left: 73.2078%; top: 15.1849%; --d: 5.220738119130306s; --delay: 2.72916291959161s; --op: 0.22;"></span><span style="left: 4.55109%; top: 88.7362%; --d: 3.2325761455664375s; --delay: 1.3113777488992495s; --op: 0.52;"></span><span style="left: 23.8007%; top: 59.6356%; --d: 2.2664266115746656s; --delay: 4.6759048267081935s; --op: 0.57;"></span><span style="left: 33.0753%; top: 80.6088%; --d: 4.0680289525574445s; --delay: 1.501959173543015s; --op: 0.85;"></span><span style="left: 35.618%; top: 36.1672%; --d: 4.068978527572899s; --delay: 4.4825877331201545s; --op: 0.59;"></span><span style="left: 41.6195%; top: 40.7885%; --d: 3.4790774867414234s; --delay: 4.478595748512651s; --op: 0.53;"></span><span style="left: 41.8627%; top: 74.652%; --d: 4.341303940927682s; --delay: 3.3399611984584174s; --op: 0.63;"></span><span style="left: 85.6667%; top: 52.4481%; --d: 5.559016948061827s; --delay: 1.4228226595785682s; --op: 0.42;"></span><span style="left: 37.7357%; top: 20.7822%; --d: 3.185627207800745s; --delay: 1.4247078582821426s; --op: 0.55;"></span><span style="left: 67.9695%; top: 70.1253%; --d: 5.093503833800359s; --delay: 2.252501033313848s; --op: 0.67;"></span><span style="left: 60.175%; top: 10.1807%; --d: 4.710840609659303s; --delay: 2.082481842525757s; --op: 0.48;"></span><span style="left: 84.1496%; top: 49.3111%; --d: 3.8461705103477604s; --delay: 1.8030545782825054s; --op: 0.64;"></span><span style="left: 18.5945%; top: 78.4186%; --d: 2.419009465408351s; --delay: 1.7641813863403915s; --op: 0.31;"></span><span style="left: 81.137%; top: 81.395%; --d: 5.703454949642435s; --delay: 4.273424293261947s; --op: 0.72;"></span><span style="left: 31.9155%; top: 25.1357%; --d: 4.156187006109924s; --delay: 0.5527580281233607s; --op: 0.34;"></span><span style="left: 6.86904%; top: 66.2478%; --d: 3.7724720711263955s; --delay: 1.1969777509407726s; --op: 0.86;"></span><span style="left: 69.1811%; top: 53.1197%; --d: 2.0402716478434826s; --delay: 3.937595293362076s; --op: 0.84;"></span><span style="left: 68.0273%; top: 10.7385%; --d: 4.052843186937592s; --delay: 4.520892202091737s; --op: 0.75;"></span><span style="left: 91.3976%; top: 38.652%; --d: 4.1105122302704125s; --delay: 3.009918094577477s; --op: 0.76;"></span><span style="left: 11.2858%; top: 24.7153%; --d: 4.392199782281987s; --delay: 4.0695903299624305s; --op: 0.84;"></span><span style="left: 61.7323%; top: 6.24891%; --d: 2.7341238315877354s; --delay: 4.640848519336467s; --op: 0.27;"></span><span style="left: 10.7264%; top: 44.1363%; --d: 4.668110271471063s; --delay: 3.187048664624385s; --op: 0.84;"></span><span style="left: 35.3475%; top: 4.59795%; --d: 2.5436118068416986s; --delay: 4.142358035439267s; --op: 0.36;"></span><span style="left: 53.2761%; top: 71.7586%; --d: 2.69434309914509s; --delay: 4.861182877715328s; --op: 0.75;"></span><span style="left: 1.11652%; top: 15.4295%; --d: 5.956211970082398s; --delay: 4.22894232654577s; --op: 0.84;"></span><span style="left: 12.6872%; top: 48.3506%; --d: 4.328154964052578s; --delay: 2.2144673202276124s; --op: 0.57;"></span><span style="left: 51.7648%; top: 74.6536%; --d: 2.2769602110975744s; --delay: 1.620853542410146s; --op: 0.62;"></span><span style="left: 11.0594%; top: 11.643%; --d: 3.737836162980306s; --delay: 1.4089936261531948s; --op: 0.33;"></span><span style="left: 57.7062%; top: 28.3658%; --d: 5.104477907963197s; --delay: 3.302487831054685s; --op: 0.36;"></span><span style="left: 95.8643%; top: 35.6637%; --d: 5.331834702504954s; --delay: 0.11449026887728142s; --op: 0.65;"></span><span style="left: 41.9677%; top: 11.9683%; --d: 2.720092071034579s; --delay: 4.765806345530727s; --op: 0.38;"></span><span style="left: 44.2354%; top: 15.8355%; --d: 4.453283597200873s; --delay: 0.8598114327194245s; --op: 0.40;"></span><span style="left: 64.0981%; top: 88.372%; --d: 5.1101190952465485s; --delay: 0.7075436493197212s; --op: 0.47;"></span><span style="left: 13.5158%; top: 77.6268%; --d: 2.8369896755427324s; --delay: 2.004136423904221s; --op: 0.74;"></span><span style="left: 24.4247%; top: 5.93865%; --d: 2.0519393354945987s; --delay: 0.5006397551095731s; --op: 0.80;"></span><span style="left: 31.1598%; top: 62.372%; --d: 3.164526948007193s; --delay: 4.5709355148255355s; --op: 0.84;"></span><span style="left: 75.6634%; top: 64.123%; --d: 4.22348120104412s; --delay: 3.534932752906439s; --op: 0.70;"></span><span style="left: 51.2193%; top: 97.5639%; --d: 4.3929433179862345s; --delay: 3.896005843200152s; --op: 0.76;"></span><span style="left: 47.9301%; top: 40.9928%; --d: 4.461573335032072s; --delay: 0.816238552662305s; --op: 0.70;"></span><span style="left: 47.4347%; top: 89.5296%; --d: 4.091971955030859s; --delay: 2.8326601160378964s; --op: 0.72;"></span><span style="left: 25.0985%; top: 74.4099%; --d: 5.833913577444816s; --delay: 4.465763079314333s; --op: 0.49;"></span><span style="left: 79.8576%; top: 26.0009%; --d: 3.7012891876418927s; --delay: 1.0399323866250032s; --op: 0.45;"></span><span style="left: 13.8555%; top: 32.1334%; --d: 2.4028305280702025s; --delay: 3.4659552063374295s; --op: 0.44;"></span><span style="left: 65.0646%; top: 62.5456%; --d: 5.912657736598202s; --delay: 2.0652771356492354s; --op: 0.59;"></span><span style="left: 34.6856%; top: 36.3317%; --d: 2.590935052206122s; --delay: 2.5193773404195703s; --op: 0.68;"></span><span style="left: 77.358%; top: 69.874%; --d: 2.308929881217152s; --delay: 4.583174294395947s; --op: 0.30;"></span><span style="left: 54.8962%; top: 99.9289%; --d: 3.5316410395421935s; --delay: 1.7051583687767797s; --op: 0.69;"></span><span style="left: 53.9389%; top: 77.0408%; --d: 2.0792278236938655s; --delay: 3.0059914187642804s; --op: 0.36;"></span><span style="left: 10.8612%; top: 8.01003%; --d: 4.0617005745974595s; --delay: 4.738413982835025s; --op: 0.57;"></span><span style="left: 98.7572%; top: 94.2519%; --d: 2.2252302955268504s; --delay: 2.348468669398134s; --op: 0.49;"></span><span style="left: 98.7931%; top: 83.7446%; --d: 3.2887404356238954s; --delay: 1.5310530685044976s; --op: 0.88;"></span><span style="left: 9.65196%; top: 26.7055%; --d: 4.705209015855609s; --delay: 1.2531609254367022s; --op: 0.70;"></span><span style="left: 13.7882%; top: 50.0468%; --d: 4.922242942814263s; --delay: 2.2211305543391684s; --op: 0.81;"></span><span style="left: 89.5414%; top: 57.5608%; --d: 5.261940417095002s; --delay: 3.561651793012119s; --op: 0.81;"></span><span style="left: 57.6335%; top: 56.2044%; --d: 5.577114565473268s; --delay: 0.14167283121626906s; --op: 0.28;"></span><span style="left: 21.5958%; top: 79.3169%; --d: 3.5083345488355326s; --delay: 1.4605317737394952s; --op: 0.66;"></span><span style="left: 0.597591%; top: 85.0811%; --d: 4.879690110838968s; --delay: 3.125059452128964s; --op: 0.52;"></span><span style="left: 38.4185%; top: 73.535%; --d: 3.126900647351747s; --delay: 2.8678781022114763s; --op: 0.79;"></span><span style="left: 17.2576%; top: 12.6163%; --d: 5.59228424629678s; --delay: 0.13442606938852408s; --op: 0.37;"></span><span style="left: 9.83504%; top: 78.6988%; --d: 4.400365392290222s; --delay: 1.2253727703801647s; --op: 0.83;"></span><span style="left: 38.3142%; top: 83.5464%; --d: 4.889893187048543s; --delay: 2.8458012437360747s; --op: 0.20;"></span><span style="left: 39.9513%; top: 46.552%; --d: 3.833638365064347s; --delay: 1.280405049042785s; --op: 0.78;"></span><span style="left: 69.7293%; top: 70.313%; --d: 5.922853422247263s; --delay: 3.953307579277437s; --op: 0.36;"></span><span style="left: 7.00508%; top: 22.2361%; --d: 2.4984769911502984s; --delay: 0.21580345013829438s; --op: 0.45;"></span><span style="left: 37.2478%; top: 46.1719%; --d: 3.2391000902645977s; --delay: 2.137547464598262s; --op: 0.38;"></span><span style="left: 89.9959%; top: 36.9458%; --d: 2.4782888117130293s; --delay: 3.9677895492174438s; --op: 0.43;"></span><span style="left: 11.2743%; top: 99.1205%; --d: 3.6778047261910944s; --delay: 1.5307425690286403s; --op: 0.76;"></span><span style="left: 1.27659%; top: 32.3041%; --d: 5.1326474669515285s; --delay: 3.576682355976229s; --op: 0.27;"></span><span style="left: 61.9129%; top: 63.4856%; --d: 5.608922990056099s; --delay: 1.9534479790088088s; --op: 0.25;"></span><span style="left: 16.1982%; top: 49.351%; --d: 4.392279021411467s; --delay: 2.6987977713822566s; --op: 0.65;"></span><span style="left: 83.7235%; top: 0.15882%; --d: 5.479396947582263s; --delay: 4.315783974157484s; --op: 0.69;"></span><span style="left: 12.9019%; top: 17.8542%; --d: 5.4134037849928935s; --delay: 3.5482883642913228s; --op: 0.27;"></span><span style="left: 37.8564%; top: 93.9833%; --d: 4.9143609794230585s; --delay: 2.9391263342544143s; --op: 0.33;"></span><span style="left: 56.168%; top: 46.3348%; --d: 5.557334906250646s; --delay: 0.1900307023945319s; --op: 0.56;"></span><span style="left: 20.7426%; top: 62.3602%; --d: 4.103152342484371s; --delay: 0.49554570318239455s; --op: 0.32;"></span><span style="left: 90.7042%; top: 27.8081%; --d: 5.984505951595741s; --delay: 0.22680918730695998s; --op: 0.87;"></span></div>
+
+<header>
+  <h1>Historia de la Geografía</h1>
+  <div class="divider"><div class="divider-diamond"></div></div>
+
+</header>
+
+<div class="timeline-container">
+  <div class="timeline-line"></div>
+
+  <!-- ERA ANTIGUA -->
+  <div class="era-header"><h2>✦ Antigüedad ✦</h2></div>
+
+  <div class="item left visible" data-delay="0">
+    <div class="content">
+      <div class="content-card">
+        <h3>Primeras Representaciones Cartográficas</h3>
+        <p>Tablillas de arcilla en Babilonia muestran mapas del mundo conocido con Babilonia en el centro, rodeada de océanos y territorios lejanos.</p>
+        <span class="figure">Civilización mesopotámica</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~600 a.C.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="100">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~550 a.C.</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Anaximandro de Mileto</h3>
+        <p>Elabora uno de los primeros mapas del mundo conocido en Grecia. Propone que la Tierra es cilíndrica y flota en el aire, estableciendo bases del pensamiento geográfico racional.</p>
+        <span class="figure">Filósofo presocrático griego</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="150">
+    <div class="content">
+      <div class="content-card">
+        <h3>Heródoto — El Padre de la Historia y la Geografía</h3>
+        <p>Sus <em>Historias</em> contienen extensas descripciones geográficas del mundo mediterráneo, Persia, Egipto y regiones remotas. Combina geografía humana y física por primera vez.</p>
+        <span class="figure">Heródoto de Halicarnaso (~484–425 a.C.)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~440 a.C.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right highlight-item visible" data-delay="200">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~240 a.C.</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Eratóstenes Mide la Tierra</h3>
+        <p>El bibliotecario de Alejandría calcula la circunferencia de la Tierra con notable precisión (~40,000 km) usando la sombra de gnomones en Aswan y Alejandría. Acuña el término <em>Geographiká</em> y crea el primer sistema de meridianos y paralelos.</p>
+        <span class="figure">Eratóstenes de Cirene (~276–194 a.C.)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="250">
+    <div class="content">
+      <div class="content-card">
+        <h3>Estrabón — <em>Geographica</em></h3>
+        <p>Obra de 17 volúmenes que describe el mundo conocido desde Iberia hasta India. Combina geografía política, física y etnográfica; se convierte en referencia por siglos.</p>
+        <span class="figure">Estrabón (~64 a.C. – 24 d.C.)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~20 a.C.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right highlight-item visible" data-delay="300">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">150 d.C.</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Ptolomeo — <em>Geographia</em></h3>
+        <p>Claudius Ptolomeo sistematiza la cartografía con proyecciones matemáticas, coordenadas de latitud y longitud, y un atlas del mundo conocido con más de 8,000 topónimos. Su obra dominará la geografía por 1,300 años.</p>
+        <span class="figure">Claudio Ptolomeo (~100–170 d.C.)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA MEDIEVAL E ISLÁMICA -->
+  <div class="era-header"><h2>✦ Edad Media e Islam ✦</h2></div>
+
+  <div class="item left visible" data-delay="0">
+    <div class="content">
+      <div class="content-card">
+        <h3>Al-Masudi — El Heródoto Árabe</h3>
+        <p>Viajero y geógrafo árabe describe el mundo desde el Atlántico hasta el Asia central. Sus <em>Praderas de Oro</em> integran geografía, historia y observaciones naturales con rigor enciclopédico.</p>
+        <span class="figure">Al-Masudi (~896–956 d.C.)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">~943 d.C.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right highlight-item visible" data-delay="100">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1154 d.C.</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Al-Idrisi — El Gran Atlas Medieval</h3>
+        <p>Para el rey normando de Sicilia, Al-Idrisi crea el <em>Libro de Roger</em>: el mapa más preciso del mundo medieval, con el sur en la parte superior. Incluye rutas comerciales, ríos, montañas y pueblos de Europa, Asia y África.</p>
+        <span class="figure">Muhammad al-Idrisi (~1100–1165 d.C.)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="200">
+    <div class="content">
+      <div class="content-card">
+        <h3>Ibn Battuta — El Gran Viajero</h3>
+        <p>En 30 años recorre 120,000 km por África, Asia y Europa —más que Marco Polo— documentando geografía humana, costumbres, rutas y territorios desconocidos en el <em>Rihla</em>.</p>
+        <span class="figure">Ibn Battuta (1304–1368 d.C.)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1325 d.C.</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- ERA MODERNA -->
+  <div class="era-header"><h2>✦ Renacimiento y Exploración ✦</h2></div>
+
+  <div class="item right visible" data-delay="0">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1492</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Colón llega a América</h3>
+        <p>El viaje de Cristóbal Colón amplía radicalmente la concepción del mundo. La existencia de un continente desconocido obliga a reescribir todos los mapas y repensar la geografía del planeta.</p>
+        <span class="figure">Cristóbal Colón (1451–1506)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="100">
+    <div class="content">
+      <div class="content-card">
+        <h3>Américo Vespucio — El Nuevo Mundo</h3>
+        <p>Sus cartas demuestran que América es un continente distinto de Asia. El cartógrafo Waldseemüller le da el nombre "América" en su mapa de 1507, momento fundacional de la geografía moderna.</p>
+        <span class="figure">Américo Vespucio (1454–1512)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1503</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="150">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1519–1522</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Primera Vuelta al Mundo</h3>
+        <p>La expedición de Magallanes-Elcano confirma la esfericidad de la Tierra y su extensión real. La geografía deja de ser especulativa: el mundo puede circunnavegarse y medirse.</p>
+        <span class="figure">Fernando de Magallanes / Juan Sebastián Elcano</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left highlight-item visible" data-delay="200">
+    <div class="content">
+      <div class="content-card">
+        <h3>Mercator y la Proyección Cartográfica</h3>
+        <p>Gerardus Mercator desarrolla la proyección cilíndrica que lleva su nombre, fundamental para la navegación. Su atlas de 1569 representa el mundo con meridianos y paralelos en ángulo recto, revolucionando la cartografía náutica.</p>
+        <span class="figure">Gerardus Mercator (1512–1594)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1569</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- GEOGRAFÍA CIENTÍFICA -->
+  <div class="era-header"><h2>✦ Geografía Científica Moderna ✦</h2></div>
+
+  <div class="item right visible" data-delay="0">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1650</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Varenius — <em>Geographia Generalis</em></h3>
+        <p>Bernhardus Varenius sienta las bases de la geografía como disciplina científica, distinguiendo entre geografía general (leyes universales) y especial (descripción de regiones). Isaac Newton la usa como libro de texto en Cambridge.</p>
+        <span class="figure">Bernhardus Varenius (1622–1650)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left highlight-item visible" data-delay="100">
+    <div class="content">
+      <div class="content-card">
+        <h3>Alexander von Humboldt — Padre de la Geografía Moderna</h3>
+        <p>Su expedición a América (1799–1804) inaugura la geografía científica. Introduce la cartografía isoterma, estudia la distribución de plantas por altitud, correlaciona clima con vegetación y funda la biogeografía y la geofísica moderna.</p>
+        <span class="figure">Alexander von Humboldt (1769–1859)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1799–1804</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="150">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1817</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Carl Ritter — Geografía Comparada</h3>
+        <p>Publica su monumental <em>Erdkunde</em>, obra de 19 tomos que establece la geografía regional comparada. Junto a Humboldt funda la geografía académica alemana, que dominaría la disciplina por un siglo.</p>
+        <span class="figure">Carl Ritter (1779–1859)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="200">
+    <div class="content">
+      <div class="content-card">
+        <h3>Institucionalización Académica</h3>
+        <p>Se fundan las grandes sociedades geográficas: Royal Geographical Society (1830) en Londres, Société de Géographie de Paris (1821). La geografía se establece como disciplina universitaria formal en Alemania, Francia y Reino Unido.</p>
+        <span class="figure">Siglo XIX</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1830</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="250">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1859</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Darwin y la Biogeografía</h3>
+        <p>La publicación de <em>El origen de las especies</em> transforma la geografía biológica. La distribución de organismos en el espacio se convierte en evidencia de evolución, uniendo biología y geografía de manera inseparable.</p>
+        <span class="figure">Charles Darwin (1809–1882)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ERA CONTEMPORÁNEA -->
+  <div class="era-header"><h2>✦ Siglo XX y Era Digital ✦</h2></div>
+
+  <div class="item left visible" data-delay="0">
+    <div class="content">
+      <div class="content-card">
+        <h3>Teoría de la Deriva Continental</h3>
+        <p>Alfred Wegener propone que los continentes se mueven, transformando la comprensión de la geomorfología. La teoría de placas tectónicas (confirmada en los 1960s) unifica la geografía física con la geología.</p>
+        <span class="figure">Alfred Wegener (1880–1930)</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1912</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="100">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1950–60s</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Revolución Cuantitativa</h3>
+        <p>La geografía adopta métodos estadísticos, modelos matemáticos y análisis espacial cuantitativo. Surge la geografía teorética y la ciencia regional como disciplinas rigurosas basadas en datos.</p>
+        <span class="figure">Movimiento anglosajón de geografía científica</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left visible" data-delay="150">
+    <div class="content">
+      <div class="content-card">
+        <h3>Satélites y Teledetección</h3>
+        <p>El lanzamiento del Sputnik (1957) y luego los satélites Landsat (1972) permiten observar y cartografiar la Tierra desde el espacio. La teledetección revoluciona la geografía física, la meteorología y el monitoreo ambiental.</p>
+        <span class="figure">NASA / Agencias espaciales internacionales</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1972</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right highlight-item visible" data-delay="200">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">1980s</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Sistemas de Información Geográfica (SIG)</h3>
+        <p>Los SIG digitales permiten capturar, almacenar, analizar y visualizar datos espaciales con precisión inédita. Transforman urbanismo, ecología, epidemiología, logística y casi todas las ciencias aplicadas.</p>
+        <span class="figure">Roger Tomlinson, "padre del SIG" (~1963, masificación en los 80s)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="item left highlight-item visible" data-delay="250">
+    <div class="content">
+      <div class="content-card">
+        <h3>GPS y Google Earth</h3>
+        <p>El sistema GPS se abre al público (2000) y Google Earth (2005) lleva la cartografía satelital a millones de personas. La geografía se democratiza: cualquier persona puede explorar, medir y analizar el espacio terrestre desde su computadora.</p>
+        <span class="figure">Era de la geoinformática y la neogeografía</span>
+      </div>
+    </div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">2000–2005</div>
+    </div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="item right visible" data-delay="300">
+    <div class="spacer"></div>
+    <div class="center">
+      <div class="dot"></div>
+      <div class="year-badge">Siglo XXI</div>
+    </div>
+    <div class="content">
+      <div class="content-card">
+        <h3>Geografía e Inteligencia Artificial</h3>
+        <p>Hoy, la geografía combina análisis de big data espacial, inteligencia artificial, sensores remotos y redes globales para abordar los grandes desafíos: cambio climático, urbanización, biodiversidad y geopolítica. La disciplina es más relevante que nunca.</p>
+        <span class="figure">Geografía del siglo XXI</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Diana Sofía Romero Ryena &nbsp;·&nbsp; Actividad 2 &nbsp;·&nbsp; Sem 2</footer>
+
+<script>
+  // Generate stars
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
+    s.style.setProperty('--delay', (Math.random() * 5) + 's');
+    s.style.setProperty('--op', (0.2 + Math.random() * 0.7).toFixed(2));
+    starsEl.appendChild(s);
+  }
+
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const delay = parseInt(e.target.dataset.delay || 0);
+        setTimeout(() => e.target.classList.add('visible'), delay);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.item').forEach(el => observer.observe(el));
+</script>
+
+</body></html>
